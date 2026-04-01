@@ -37,13 +37,16 @@
     \end{itemize}
 \end{frame}
 
-% Slide 2: The Volume Knob Analogy
-\begin{frame}{How it Works: The "Volume Knob" Analogy}
+% Updated Slide 2: The Mathematical Framework
+\begin{frame}{How it Works: PolarQuant \& QJL}
     \begin{itemize}
-        \item \textbf{The Problem}: AI data has "outliers"—huge values that are like a loud drum bang in a quiet room. Standard rounding loses the quiet "voice" of the data.
-        \item \textbf{The Solution}: TurboQuant acts like a \textbf{smart volume compressor}.
-        \item \textbf{Smoothing}: It mathematically turns down the "loud" outliers and boosts the "quiet" data so both fit into a small 4-bit or 8-bit "recording".
-        \item \textbf{Result}: High-fidelity reasoning in a fraction of the memory space.
+        \item \textbf{Stage 1: PolarQuant (The "Data Spinner")}: Rotates complex data vectors to spread their "energy" evenly.
+        \begin{itemize}
+            \item \textit{Analogy}: Like spinning a messy pile of clothes so centrifugal force spreads them into a perfect, flat circle that is easier to fold.
+        \end{itemize}
+        \item \textbf{No Scaling Overhead}: Because the data is now "neatly spread," we don't need extra "notes" (scaling constants) to remember where the big values were.
+        \item \textbf{Stage 2: QJL (The "Precision Filter")}: A 1-bit safety layer that catches and fixes any tiny errors left after "folding" the data.
+        \item \textbf{The Result}: We get \textbf{6x smaller} memory "suitcases" (3-bit) that still hold 100\% of the original's intelligence.
     \end{itemize}
 \end{frame}
 
@@ -80,12 +83,14 @@
     \tiny{*Using 4-bit Weight Quantization + TurboQuant KV Compression.}
 \end{frame}
 
-% Slide 5: Impact: Why This Matters
-\begin{frame}{Impact: Why This Matters}
+% Updated Slide 5: Performance Impact & Reliability
+\begin{frame}{Performance Impact: Speed \& Endurance}
     \begin{itemize}
-        \item \textbf{8x Throughput}: Text generates faster than a human can read.
-        \item \textbf{6x Memory Savings}: Handle massive documents or weeks-long chats without hitting a limit.
-        \item \textbf{Privacy}: Professional-grade inference stays 100\% on your local RAM and CPU—no data goes to the cloud.
+        \item \textbf{8x "Thinking" Speedup}: Specifically accelerates the "Attention" mechanism—the part of the AI brain that decides which words are important.
+        \item \textbf{Infinite Conversations}: Compresses the KV Cache so effectively (6x savings) that you can chat for days without the AI getting "exhausted" or laggy.
+        \item \textbf{Perfect Recall}: Maintains 100\% accuracy even in 100,000+ word documents. It never "loses the needle in the haystack".
+        \item \textbf{Universal Fit}: Works instantly on models like Qwen or Llama without needing any special "retraining".
+        \item \textbf{The Privacy Shield}: Because the math is so efficient, it stays 100\% on your laptop's RAM. No cloud, no leaks, no subscriptions.
     \end{itemize}
 \end{frame}
 
