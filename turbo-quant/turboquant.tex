@@ -1,0 +1,92 @@
+\documentclass{beamer}
+\usepackage{fontspec}
+\usepackage{newunicodechar}
+
+% Define a font that supports emojis
+\newfontfamily{\emojifont}{Noto Color Emoji}[Renderer=Harfbuzz]
+\newcommand{\textemoji}[1]{{\emojifont #1}}
+
+\newunicodechar{🧠}{\textemoji{🧠}}
+\newunicodechar{🐢}{\textemoji{🐢}}
+\newunicodechar{🏔}{\textemoji{🏔}}
+\newunicodechar{🎳}{\textemoji{🎳}}
+\newunicodechar{👕}{\textemoji{👕}}
+\newunicodechar{⚡}{\textemoji{⚡}}
+\newunicodechar{🔐}{\textemoji{🔐}}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+\title[TurboQuant \& AI Efficiency]{Deep Dive: TurboQuant \& KV Cache Optimization}
+\subtitle{Scaling LLMs on Consumer Hardware}
+\author{AI Technology Briefing}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% Slide 1: The Memory Bottleneck
+\begin{frame}{The Memory Bottleneck: KV Cache}
+    \begin{itemize}
+        \item \textbf{Definition}: The Key-Value (KV) Cache is the AI's "short-term memory," storing conversation history to avoid re-calculating every word.
+        \item \textbf{The Growth Wall}: As a chat grows, this cache expands linearly. In long sessions, it can eventually exceed the available RAM of a standard laptop.
+        \item \textbf{The Impact}: When RAM is full, the system swaps data to slower storage, causing massive "stuttering" or lag during inference.
+    \end{itemize}
+\end{frame}
+
+% Slide 2: The Volume Knob Analogy
+\begin{frame}{How it Works: The "Volume Knob" Analogy}
+    \begin{itemize}
+        \item \textbf{The Problem}: AI data has "outliers"—huge values that are like a loud drum bang in a quiet room. Standard rounding loses the quiet "voice" of the data.
+        \item \textbf{The Solution}: TurboQuant acts like a \textbf{smart volume compressor}.
+        \item \textbf{Smoothing}: It mathematically turns down the "loud" outliers and boosts the "quiet" data so both fit into a small 4-bit or 8-bit "recording".
+        \item \textbf{Result}: High-fidelity reasoning in a fraction of the memory space.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: The Tag Team (Synergy)
+\begin{frame}{The Tag Team: Weights vs. Cache}
+    \begin{itemize}
+        \item \textbf{Static Weight Quantization (e.g., GGUF)}:
+            \begin{itemize}
+                \item Shrinks the "brain" (the model file).
+                \item Determines if the AI can \textbf{load} on a 16GB or 32GB laptop.
+            \end{itemize}
+        \item \textbf{Dynamic Cache Quantization (TurboQuant)}:
+            \begin{itemize}
+                \item Shrinks the "notes" (the active chat history).
+                \item Determines how \textbf{long} you can talk before the system slows down.
+            \end{itemize}
+        \item \textbf{Synergy}: Together, they allow professional-grade models (like Qwen 14B) to run efficiently on everyday hardware.
+    \end{itemize}
+\end{frame}
+
+% Slide 4: Data Budget Comparison
+\begin{frame}{Data Budget: 16GB RAM Laptop Example}
+    \begin{table}
+    \small
+    \begin{tabular}{|l|c|c|}
+    \hline
+    \textbf{Component} & \textbf{Unoptimized} & \textbf{Optimized*} \\ \hline
+    Model Weights & $\sim$28 GB & \textbf{$\sim$8-9 GB} \\ \hline
+    KV Cache (10k words) & $\sim$12 GB & \textbf{$\sim$2 GB} \\ \hline
+    \textbf{Total Required} & \textbf{40 GB (Crash)} & \textbf{$\sim$11 GB (Fits!)} \\ \hline
+    \end{tabular}
+    \end{table}
+    \vfill
+    \tiny{*Using 4-bit Weight Quantization + TurboQuant KV Compression.}
+\end{frame}
+
+% Slide 5: Impact: Why This Matters
+\begin{frame}{Impact: Why This Matters}
+    \begin{itemize}
+        \item \textbf{8x Throughput}: Text generates faster than a human can read.
+        \item \textbf{6x Memory Savings}: Handle massive documents or weeks-long chats without hitting a limit.
+        \item \textbf{Privacy}: Professional-grade inference stays 100\% on your local RAM and CPU—no data goes to the cloud.
+    \end{itemize}
+\end{frame}
+
+\end{document}
